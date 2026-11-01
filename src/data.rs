@@ -8,5 +8,4 @@ pub struct Document {
 
 pub struct Chunk {
     pub text: String,
-    pub source
 }

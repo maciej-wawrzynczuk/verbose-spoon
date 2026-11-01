@@ -31,8 +31,9 @@ mod test {
 
     #[test]
     fn walk() {
-        let c: Config = Default::default();
-        let test_v = PathBuf::from("./test_doc/file");
+        let c: Config = Config::try_default().unwrap();
+        let base = std::env::current_dir().unwrap();
+        let test_v = base.join("test_doc/file");
         let files = files(Path::new(&c.local_doc_base));
         assert!(files.contains(&test_v));
     }

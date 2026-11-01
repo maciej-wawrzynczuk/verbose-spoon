@@ -27,6 +27,7 @@ How:
 - Synchronously create list of files. Witch `walkdir`.
 - Read with `tokio::fs`
 - I want to keep it generic. Other storage methods possible. Use URIs.
+- So the base path must be absolute.
 
 #### Chunking
 
