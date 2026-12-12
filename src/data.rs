@@ -1,11 +1,8 @@
-use std::path::PathBuf;
+use url::Url;
 
 pub struct Document {
     pub content: String,
-    pub file_location: PathBuf, // source_uri
+    pub source_url: Url, // source_uri
     // consider adding file hash for incremental indexing.
 }
 
-pub struct Chunk {
-    pub text: String,
-}

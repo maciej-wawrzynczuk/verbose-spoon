@@ -10,7 +10,7 @@ async fn main() -> color_eyre::Result<()> {
     let files = files(Path::new(&c.local_doc_base));
     for e in files {
         let doc = read_file(&e).await?;
-        println!("{} -> {}", doc.file_location.display(), doc.content);
+        println!("{} -> {}", doc.source_url, doc.content);
     }
     Ok(())
 }

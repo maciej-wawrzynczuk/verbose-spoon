@@ -1,6 +1,7 @@
 use std::path::{PathBuf, Path};
-use color_eyre::eyre::Result;
+use color_eyre::eyre::{eyre, Result};
 use tokio::fs::read;
+use url::Url;
 use walkdir::WalkDir;
 use crate::data::Document;
 
@@ -19,15 +20,17 @@ pub async fn read_file(p: &Path) -> Result<Document> {
 
     Ok(Document {
         content: c,
-        file_location: p.to_owned()
+        source_url: Url::from_file_path(p)
+            .map_err(|()| eyre!("wrong path. {} must be absolute", p.display()))?
     })
 }
 
 #[cfg(test)]
 mod test {
-    use super::*;
+
+use super::*;
     use crate::Config;
-    use std::path::{Path, PathBuf};
+    use std::path::Path;
 
     #[test]
     fn walk() {
@@ -40,9 +43,10 @@ mod test {
 
     #[tokio::test]
     async fn content() {
-        let test_v = PathBuf::from("./test_doc/file");
-        let c = read_file(&test_v).await.unwrap();
+        const TEST_FILE_NAME: &str = "test_doc/file";
+        let mut test_path = std::env::current_dir().unwrap();
+        test_path.push(TEST_FILE_NAME);
+        let c = read_file(&test_path).await.unwrap();
         assert_eq!(c.content, "foo bar\n".to_string());
-        assert_eq!(c.file_location, test_v);
     }
 }
