@@ -1,7 +1,10 @@
+mod config;
 mod data;
 mod ingest;
+
+use crate::config::Config;
 use crate::ingest::{files, read_file};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 #[tokio::main]
 async fn main() -> color_eyre::Result<()> {
@@ -13,30 +16,4 @@ async fn main() -> color_eyre::Result<()> {
         println!("{} -> {}", doc.source_url, doc.content);
     }
     Ok(())
-}
-
-struct Config {
-    pub local_doc_base: PathBuf,
-}
-
-impl Config {
-    fn try_default() -> Result<Self, std::io::Error> {
-        let cwd = std::env::current_dir()?;
-        let local_doc_base = cwd.join("./test_doc");
-        Ok(Self { local_doc_base })
-    }
-}
-
-#[cfg(test)]
-mod test {
-    use std::path::Path;
-
-use super::*;
-
-    #[test]
-    fn cfg_defaults() {
-        let c: Config = Config::try_default().unwrap();
-        let the_last = c.local_doc_base.file_name().unwrap();
-        assert_eq!(&the_last, Path::new("test_doc"));
-    }
 }
