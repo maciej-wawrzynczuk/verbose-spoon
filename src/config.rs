@@ -32,13 +32,16 @@ mod test {
 }
 
 #[cfg(test)]
-mod test_utils {
+pub mod test_utils {
     use crate::config::Config;
 
     pub const BASE: &str = "test_doc";
 
     pub fn make_test_config() -> Config {
-        temp_env::with_var(crate::config::DOC_BASE_ENV_VAR_NAME, Some(BASE), || {
+        let cwd = std::env::current_dir().unwrap();
+        let local_doc_base = cwd.join(BASE);
+        let b = local_doc_base.to_str().unwrap();
+        temp_env::with_var(crate::config::DOC_BASE_ENV_VAR_NAME, Some(b), || {
             Config::try_default().unwrap()
         })
     }

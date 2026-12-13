@@ -1,9 +1,9 @@
-use std::path::{PathBuf, Path};
-use color_eyre::eyre::{eyre, Result};
+use crate::data::Document;
+use color_eyre::eyre::{Result, eyre};
+use std::path::{Path, PathBuf};
 use tokio::fs::read;
 use url::Url;
 use walkdir::WalkDir;
-use crate::data::Document;
 
 pub fn files(p: &Path) -> Vec<PathBuf> {
     WalkDir::new(p)
@@ -21,20 +21,19 @@ pub async fn read_file(p: &Path) -> Result<Document> {
     Ok(Document {
         content: c,
         source_url: Url::from_file_path(p)
-            .map_err(|()| eyre!("wrong path. {} must be absolute", p.display()))?
+            .map_err(|()| eyre!("wrong path. {} must be absolute", p.display()))?,
     })
 }
 
 #[cfg(test)]
 mod test {
 
-use super::*;
-    use crate::Config;
+    use super::*;
     use std::path::Path;
 
     #[test]
     fn walk() {
-        let c: Config = Config::try_default().unwrap();
+        let c = crate::config::test_utils::make_test_config();
         let base = std::env::current_dir().unwrap();
         let test_v = base.join("test_doc/file");
         let files = files(Path::new(&c.local_doc_base));
