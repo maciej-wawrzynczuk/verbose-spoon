@@ -6,3 +6,8 @@ pub struct Document {
     // consider adding file hash for incremental indexing.
 }
 
+pub struct Chunk {
+    pub content: String,
+    pub source_url: Url,
+    pub offset: usize,
+}

@@ -14,6 +14,12 @@ A simple RAG app in rust. For educational purpose.
 - async. Adopt tokio early
 - config from env
 
+### Config
+
+Environent vars:
+
+- `SPOON_`
+
 ## Workflow
 
 ### Indexing
@@ -31,7 +37,11 @@ How:
 
 #### Chunking
 
+Input: From ingesting.
+Output: Add chunk offset.
+
 text-splitter
+TODO: We are here...
 
 #### Embedding
 

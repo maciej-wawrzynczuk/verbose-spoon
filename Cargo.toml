@@ -5,8 +5,14 @@ edition = "2024"
 
 [dependencies]
 color-eyre = "0.6.5"
-figment = { version = "0.10.19", features = ["env"] }
-serde = { version = "1.0.229", features = ["derive"] }
+# figment = { version = "0.10.19", features = ["env"] }
+# serde = { version = "1.0.229", features = ["derive"] }
+text-splitter = { version = "0.33.6", features = ["markdown"] }
+thiserror = "2.0.21"
 tokio = { version = "1.54.1", features = ["fs", "macros", "rt-multi-thread"] }
 url = "2.5.8"
 walkdir = "2.5.0"
+
+[dev-dependencies]
+lipsum = "0.9.1"
+temp-env = "0.3.6"

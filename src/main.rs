@@ -1,3 +1,4 @@
+mod chunks;
 mod config;
 mod data;
 mod ingest;
